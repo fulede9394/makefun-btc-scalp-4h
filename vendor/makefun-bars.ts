@@ -314,7 +314,7 @@ export async function runBars(bot: Bot, io: { input?: NodeJS.ReadableStream; out
       try {
         msg = JSON.parse(line);
       } catch {
-        throw new ProtocolError(`input line ${lineNo}: not JSON`);
+        throw new ProtocolError(`input line ${lineNo} is not JSON`);
       }
       const type = typeof msg === 'object' && msg !== null ? msg.type : undefined;
       if (type === 'hello') {
